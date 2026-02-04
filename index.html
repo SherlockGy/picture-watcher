@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picture Watcher - 现代图片查看器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="glass-panel">
+            <div class="sidebar-header">
+                <h2>图库</h2>
+            </div>
+            <ul id="file-list">
+                <li class="empty-state">请先打开目录</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <header id="toolbar" class="glass-panel">
+                <div class="left-controls">
+                    <button id="open-btn" class="btn primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        打开目录
+                    </button>
+                    <span id="current-path" class="path-display">未选择目录</span>
+                </div>
+
+                <div class="center-controls">
+                    <div class="view-toggles segmented-control">
+                        <button class="mode-btn active" data-mode="1" title="单图模式">1</button>
+                        <button class="mode-btn" data-mode="2" title="双图模式">2</button>
+                        <button class="mode-btn" data-mode="4" title="四图模式">4</button>
+                    </div>
+                </div>
+
+                <div class="right-controls">
+                    <button id="prev-btn" class="btn icon-only" title="上一页">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button id="next-btn" class="btn icon-only" title="下一页">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Image Grid -->
+            <section id="viewport">
+                <div id="image-grid" class="grid-1">
+                    <!-- Images will be injected here -->
+                    <div class="placeholder-message">
+                        点击上方“打开目录”开始浏览
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
